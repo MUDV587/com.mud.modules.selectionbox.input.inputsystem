@@ -1,0 +1,25 @@
+{
+  "name": "MUD.Modules.SelectionBox.Input.InputSystem",
+  "rootNamespace": "MUD.Modules.SelectionBox.Input.InputSystem",
+  "references": [
+    "MUD.Modules.SelectionBox.Core",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "MUD_SELECTIONBOX_INPUTSYSTEM"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.unity.inputsystem",
+      "expression": "1.0.0",
+      "define": "MUD_SELECTIONBOX_INPUTSYSTEM"
+    }
+  ],
+  "noEngineReferences": false
+}
