@@ -55,22 +55,6 @@ namespace MUD.Modules.SelectionBox.Input.InputSystem
             bool down = mouse.leftButton.wasPressedThisFrame;
             bool held = mouse.leftButton.isPressed;
             bool up = mouse.leftButton.wasReleasedThisFrame;
-            if (!down && !held && !up && mouse.delta.ReadValue() == Vector2.zero)
-            {
-                // Still present, but no relevant activity. Return present so controller can keep state.
-                pointer = new PointerSnapshot
-                {
-                    PointerId = -1,
-                    ScreenPosition = mouse.position.ReadValue(),
-                    IsPresent = true,
-                    IsDown = false,
-                    IsHeld = false,
-                    IsUp = false,
-                    DeviceType = PointerDeviceType.Mouse,
-                };
-                return true;
-            }
-
             pointer = new PointerSnapshot
             {
                 PointerId = -1,
@@ -93,18 +77,6 @@ namespace MUD.Modules.SelectionBox.Input.InputSystem
             bool down = pen.press.wasPressedThisFrame;
             bool held = pen.press.isPressed;
             bool up = pen.press.wasReleasedThisFrame;
-            if (!down && !held && !up && pen.delta.ReadValue() == Vector2.zero)
-            {
-                pointer = new PointerSnapshot
-                {
-                    PointerId = pen.deviceId,
-                    ScreenPosition = pen.position.ReadValue(),
-                    IsPresent = true,
-                    DeviceType = PointerDeviceType.Pen,
-                };
-                return true;
-            }
-
             pointer = new PointerSnapshot
             {
                 PointerId = pen.deviceId,
