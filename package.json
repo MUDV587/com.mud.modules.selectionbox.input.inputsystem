@@ -1,12 +1,12 @@
 {
-  "name": "com.mud.modules.selectionbox.input.inputsystem",
+  "name": "com.mud.modules.pointer.input.inputsystem",
   "version": "0.1.0",
-  "displayName": "MUD.Modules.SelectionBox.Input.InputSystem",
+  "displayName": "MUD.Modules.Pointer.Input.InputSystem",
   "description": "Unity Input System backend for MUD SelectionBox.",
   "unity": "2022.3",
   "license": "MIT",
   "dependencies": {
-    "com.mud.modules.selectionbox.core": "0.1.0",
+    "com.mud.modules.pointer.core": "0.1.0",
     "com.unity.inputsystem": "1.0.0"
   },
   "author": {
@@ -16,8 +16,8 @@
   },
   "samples": [
     {
-      "displayName": "MUD.Modules.SelectionBox.Input.InputSystem Demo",
-      "description": "Feature demo for MUD.Modules.SelectionBox.Input.InputSystem. Use with SelectionBox core driver/input/renderer setup.",
+      "displayName": "MUD.Modules.Pointer.Input.InputSystem Demo",
+      "description": "Feature demo for MUD.Modules.Pointer.Input.InputSystem. Use with SelectionBox core driver/input/renderer setup.",
       "path": "Samples~/InputInputSystemDemo"
     }
   ]

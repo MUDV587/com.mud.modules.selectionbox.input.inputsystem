@@ -4,9 +4,9 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
-namespace MUD.Modules.SelectionBox.Input.InputSystem
+namespace MUD.Modules.Pointer.Input.InputSystem
 {
-    public sealed class InputSystemSelectionBoxInputSource : ISelectionBoxInputSource
+    public sealed class InputSystemSelectionBoxInputSource : IPointerSource
     {
         public bool AllowTouch { get; set; } = true;
         public bool AllowMouse { get; set; } = true;
@@ -15,6 +15,17 @@ namespace MUD.Modules.SelectionBox.Input.InputSystem
         public bool CancelOnRightMouseButton { get; set; } = true;
 
         private int _activeTouchId = int.MinValue;
+
+        private static PointerModifiers CurrentModifiers()
+        {
+            var m = PointerModifiers.None;
+            var kb = Keyboard.current;
+            if (kb == null) return m;
+            if (kb.shiftKey.isPressed) m |= PointerModifiers.Shift;
+            if (kb.ctrlKey.isPressed) m |= PointerModifiers.Ctrl;
+            if (kb.altKey.isPressed) m |= PointerModifiers.Alt;
+            return m;
+        }
 
         public bool TryGetPointer(out PointerSnapshot pointer)
         {
@@ -59,11 +70,15 @@ namespace MUD.Modules.SelectionBox.Input.InputSystem
             {
                 PointerId = -1,
                 ScreenPosition = mouse.position.ReadValue(),
+                Delta = mouse.delta.ReadValue(),
+                ScrollDelta = mouse.scroll.ReadValue(),
                 IsPresent = true,
+                Button = PointerButton.Primary,
                 IsDown = down,
                 IsHeld = held,
                 IsUp = up,
                 DeviceType = PointerDeviceType.Mouse,
+                Modifiers = CurrentModifiers(),
             };
             return true;
         }
@@ -81,11 +96,15 @@ namespace MUD.Modules.SelectionBox.Input.InputSystem
             {
                 PointerId = pen.deviceId,
                 ScreenPosition = pen.position.ReadValue(),
+                Delta = pen.delta.ReadValue(),
                 IsPresent = true,
+                Button = PointerButton.Primary,
                 IsDown = down,
                 IsHeld = held,
                 IsUp = up,
                 DeviceType = PointerDeviceType.Pen,
+                Modifiers = CurrentModifiers(),
+                Pressure = pen.pressure.ReadValue(),
             };
             return true;
         }
@@ -149,12 +168,16 @@ namespace MUD.Modules.SelectionBox.Input.InputSystem
             {
                 PointerId = id,
                 ScreenPosition = active.position.ReadValue(),
+                Delta = active.delta.ReadValue(),
                 IsPresent = true,
+                Button = PointerButton.Primary,
                 IsDown = touchPhase == TouchPhase.Began,
                 IsHeld = touchPhase == TouchPhase.Moved || touchPhase == TouchPhase.Stationary || touchPhase == TouchPhase.Began,
                 IsUp = ended,
                 CancelRequested = touchPhase == TouchPhase.Canceled,
                 DeviceType = PointerDeviceType.Touch,
+                Modifiers = CurrentModifiers(),
+                Pressure = active.pressure.ReadValue(),
             };
 
             if (ended)
